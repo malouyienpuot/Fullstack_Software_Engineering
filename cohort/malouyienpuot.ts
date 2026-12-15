@@ -1,4 +1,4 @@
-interface CohortMember {
+export interface CohortMember {
   name: string;
   location: string;
   goals: string[];
@@ -6,18 +6,23 @@ interface CohortMember {
 }
 
 const malou: CohortMember = {
-  name: "Malou Yien",
-  location: "Kakuma Refugee Camp, Turkana County, Kenya",
-  goals: [
-    "Build strong full-stack software engineering skills",
-    "Develop useful web applications that solve real-world problems",
-    "Use technology to contribute positively to my community",
-  ],
+  name: "Malou Yien Puot",
+  location: "Kakuma, Turkana County, Kenya",
+  goals: ["Help build the digital world"],
   githubUrl: "https://github.com/malouyienpuot",
 };
 
 function introduce(member: CohortMember): string {
-  return `Hello, my name is ${member.name}, I am based in ${member.location}, and my goals are to ${member.goals.join(", to ")}.`;
+  const goals = member.goals
+    .map((goal) => goal.trim())
+    .filter((goal) => goal.length > 0)
+    .map((goal) => goal.charAt(0).toLowerCase() + goal.slice(1));
+  const goalLabel = goals.length <= 1 ? "my goal is to" : "my goals are to";
+  const goalDescription = goals.length
+    ? goals.join(", and to ")
+    : "continue growing as a full-stack software engineer";
+
+  return `Hello, my name is ${member.name}, I am based in ${member.location}, and ${goalLabel} ${goalDescription}.`;
 }
 
 console.log(introduce(malou));
